@@ -4,7 +4,8 @@ HUB_NODE="/data/pulsegrid/nodes"
 FEED="/var/www/html/pulsegrid.html"
 
 {
-	echo "<html><head><title>PulseGrid</title></head><body>"
+	echo "<html><head><meta http-equiv='refresh' content='30'>"
+	echo "<title>PulseGrid</title></head><body>"
 	echo "<h1>=====PULSEGRID-ALERTS=====</h1><p>updated:$(date)</p>"
 	echo "<table border=1 Cellpadding=6><tr><th>Node</th><th>Alerts</th></tr>"
 	for NODEDIR in $HUB_NODE/*; do
