@@ -18,6 +18,6 @@ Strictly prohibited without permission from the author:
 No license is granted for any usage other than private viewing of the source code.
 Any violation will be considered copyright infringement and enforced accordingly.
 
-Contact for permissions: 96642476+Hazel5555@users.noreply.github.com.
+Contact for permissions: 96642476+henryaddo@users.noreply.github.com
 
 
