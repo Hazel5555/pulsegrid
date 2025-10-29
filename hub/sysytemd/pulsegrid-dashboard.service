@@ -1,0 +1,23 @@
+[Unit]
+Description=Build PulseGrid Dashboard
+After=network.target
+
+[Service] 
+Type=oneshot
+User=root
+WorkingDirectory=/usr/local/bin
+Environment=PATH=/usr/sbin:/usr/bin/sbin:/bin
+ExecStart=/usr/local/bin/pulsegrid-dashboard.sh
+StandardError=journal
+StandardOutput=journal
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=30s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+ReadWritePaths=/var/log
+
+[Install]
+WantedBy=multi-user.target

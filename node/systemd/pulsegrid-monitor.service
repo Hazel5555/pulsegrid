@@ -1,0 +1,24 @@
+[Unit]
+Description=PulseGrid Node Monitor Service 
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/pulsegrid/scripts
+ExecStart=/usr/bin/bash /opt/pulsegrid/scripts/monitor.sh
+Environment=PATH=/usr/sbin:/usr/bin:/sbin:/bin
+StandardOutput=journal
+StandardError=journal
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=30s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+ReadWritePaths=/opt/pulsegrid /var/log
+
+[Install]
+WantedBy=multi-user.target

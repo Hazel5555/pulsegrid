@@ -1,0 +1,11 @@
+[Unit] 
+Description=sync pulsegrid to hub every minute
+
+[Timer]
+OnbootSec=30s
+OnUnitActiveSec=60s
+Persistent=true
+Unit=pulsegrid-sync.service
+
+[Install]
+WantedBy=timer.target

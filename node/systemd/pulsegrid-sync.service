@@ -1,0 +1,19 @@
+[Unit]
+Description=Sync Pulsegrid logs to Hub 
+After=network.target
+
+[Service] 
+User=root
+Type=oneshot
+WorkingDirectory=/opt/pulsegrid/scripts
+Environment=HOME=/root
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/usr/bin/bash -c '/opt/pulsegrid/scripts/sync-to-hub.sh >> /var/log/pulsegrid-sync.log 2>&1'
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=30s
+StandardOutput=journal
+StandardError=journal
+
+[Install] 
+WantedBy=multi-user.target

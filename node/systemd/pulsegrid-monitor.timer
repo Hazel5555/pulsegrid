@@ -1,0 +1,13 @@
+[Unit]
+Description=Run PulseGrid monitor every minute
+
+[Timer]
+OnBootSec=30
+OnUnitActiveSec=60
+persistent=true 
+RandomizedDelay=2s
+AccuracySec=1s
+Unit=pulsegrid-monitor.service
+
+[Install] 
+WantedBy=timers.target
