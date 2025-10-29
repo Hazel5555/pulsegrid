@@ -70,7 +70,7 @@ Ownership & License
 
 © 2025 Henry Addo — All Rights Reserved
 PulseGrid is proprietary and may not be copied, modified, redistributed, or used commercially without written permission.
-Permissions:96642476+Hazel5555@users.noreply.github.com
+Permissions:96642476+henryaddo@users.noreply.github.com
 
 ## Skills Demonstrated
 Bash scripting • systemd services & timers • rsync sync • Apache dashboard • secure offline architecture • RHCSA-grade Linux operations
