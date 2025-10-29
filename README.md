@@ -1,5 +1,5 @@
-#PulseGrid  
-** Distributed Offline Monitoring System – RHEL/Linux**  
+# PulseGrid  
+**Distributed Offline Monitoring System – RHEL/Linux**  
 © 2025 Henry Addo — All Rights Reserved  
 
 PulseGrid is a lightweight distributed monitoring system for Linux nodes. It collects system health data locally, synchronizes logs to a Hub, and renders a secure offline dashboard for early warning and operational visibility — no cloud required.  
@@ -8,7 +8,7 @@ All software design, scripting, architecture, automation, and deployment decisio
 
 ---
 
-##System Architecture (Node → Hub → Dashboard) 
+## System Architecture (Node → Hub → Dashboard) 
 
 [Linux Nodes] → monitor.sh → Local logs
 │
@@ -17,7 +17,7 @@ All software design, scripting, architecture, automation, and deployment decisio
 └→ pulsegrid-dashboard.sh → Web Dashboard (Apache) 
 
 PulseGrid = monitoring & reporting  
-###Repo Structure (Matches Deployment) 
+### Repo Structure (Matches Deployment) 
 pulsegrid/
 ├── hub/
 │    ├── scripts/
@@ -34,24 +34,24 @@ pulsegrid/
 ├── pulsegrid-monitor.timer
 ├── pulsegrid-sync.service
 └── pulsegrid-sync.timer  
-##Node — Monitoring Automation
+## Node — Monitoring Automation
 Node collects CPU load + future sensor values using `node/scripts/monitor.sh`.  
 Automated every minute by `pulsegrid-monitor.service` and `pulsegrid-monitor.timer`.  
 Local logs: node/logs/readings.log
             node/logs/alerts.log
-##Node → Hub Sync
+## Node → Hub Sync
 `node/scripts/sync-to-hub.sh` securely synchronizes logs to the Hub via `rsync`.  
 Automation: `pulsegrid-sync.service` and `pulsegrid-sync.timer`.  
 Works fully offline and preserves security boundaries.
 
-##Hub — Dashboard Generation
+## Hub — Dashboard Generation
 Hub renders a simple dashboard from the latest logs.  
 Script: `hub/scripts/pulsegrid-dashboard.sh`  
 Output HTML:/var/www/html/pulsegrid.html
 
 Automation: `pulsegrid-dashboard.service` and `pulsegrid-dashboard.timer`.
 
-##Verify End-to-End
+## Verify End-to-End
 Node:
 ```bash
 tail -f node/logs/readings.log
