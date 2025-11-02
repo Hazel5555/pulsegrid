@@ -66,11 +66,18 @@ Future Roadmap
 •	Hardware/environment sensors
 •	UI severity badges and auto-refresh
 
-Ownership & License
 
-© 2025 Henry Addo — All Rights Reserved
-PulseGrid is proprietary and may not be copied, modified, redistributed, or used commercially without written permission.
-Permissions:96642476+henryaddo@users.noreply.github.com
+## License & Permissions
+
+This project is licensed under the MIT License — see the LICENSE file for details.
+
+© 2025 Henry Addo. All rights reserved.
+
+PulseGrid may be used, copied, modified, and redistributed under the terms of the MIT License.
+
+🚫 Commercial usage of PulseGrid requires written permission from the author.  
+📩 Contact: henry.addo.projects@gmail.com
+
 
 ## Skills Demonstrated
 Bash scripting • systemd services & timers • rsync sync • Apache dashboard • secure offline architecture • RHCSA-grade Linux operations
