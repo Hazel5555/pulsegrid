@@ -66,6 +66,10 @@ Future Roadmap
 •	Hardware/environment sensors
 •	UI severity badges and auto-refresh
 
+## Skills Demonstrated
+Bash scripting • systemd services & timers • rsync sync • Apache dashboard • secure offline architecture • RHCSA-grade Linux operations
+
+> PulseGrid demonstrates practical, production-style Linux automation for secure environments.
 
 ## License & Permissions
 
@@ -76,13 +80,8 @@ This project is licensed under the MIT License — see the LICENSE file for deta
 PulseGrid may be used, copied, modified, and redistributed under the terms of the MIT License.
 
 🚫 Commercial usage of PulseGrid requires written permission from the author.  
-📩 Contact: henry.addo.projects@gmail.com
+📩 Contact: 96642476+henryaddo@users.noreply.github.com
 
-
-## Skills Demonstrated
-Bash scripting • systemd services & timers • rsync sync • Apache dashboard • secure offline architecture • RHCSA-grade Linux operations
-
-> PulseGrid demonstrates practical, production-style Linux automation for secure environments.
 
 
 
