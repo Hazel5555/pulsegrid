@@ -1,23 +1,21 @@
-Copyright © 2025 Henry Addo. All Rights Reserved.
+MIT License
 
-The PulseGrid software and all associated files are proprietary and confidential.
-This repository is provided exclusively for personal viewing and skill evaluation
-(e.g., by recruiters and hiring managers) and may not be copied, distributed,
-modified, sublicensed, or used for any purpose without explicit written permission
-from the author.
+Copyright (c) 2025 Henry Addo
 
-Strictly prohibited without permission from the author:
-- Commercial use
-- Redistribution or reposting anywhere
-- Derivative works or modifications
-- Reverse engineering for functional extraction
-- Use within automated systems
-- Use for training machine learning or AI models
-- Copying concepts, architectures, or project documentation
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-No license is granted for any usage other than private viewing of the source code.
-Any violation will be considered copyright infringement and enforced accordingly.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-Contact for permissions: 96642476+henryaddo@users.noreply.github.com
-
-
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
