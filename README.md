@@ -82,7 +82,7 @@ Any copying, modification, distribution, or commercial use is strictly prohibite
 without explicit written permission.
 
 For permissions or business inquiries:  
-📩 
+📩 96642476+henryaddo@users.noreply.github.com
 
 
 
