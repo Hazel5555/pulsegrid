@@ -13,5 +13,5 @@ for recruitment, hiring evaluation, or educational purposes.
 based on this software is strictly prohibited without authorization.
 
 For permissions or business inquiries, contact:  
-📩 henry.addo.projects@gmail.com
+📩 96642476+henryaddo@users.noreply.github.com
 
