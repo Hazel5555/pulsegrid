@@ -72,15 +72,17 @@ Bash scripting • systemd services & timers • rsync sync • Apache dashboard
 > PulseGrid demonstrates practical, production-style Linux automation for secure environments.
 
 ## License & Permissions
+## 🔒 Intellectual Property Notice
 
-This project is licensed under the MIT License — see the LICENSE file for details.
+© 2025 Henry Addo — All Rights Reserved  
+PulseGrid™ is proprietary and confidential software.  
 
-© 2025 Henry Addo. All rights reserved.
+Viewing and access are permitted **only** for hiring or evaluation purposes.  
+Any copying, modification, distribution, or commercial use is strictly prohibited  
+without explicit written permission.
 
-PulseGrid may be used, copied, modified, and redistributed under the terms of the MIT License.
-
-🚫 Commercial usage of PulseGrid requires written permission from the author.  
-📩 Contact: 96642476+henryaddo@users.noreply.github.com
+For permissions or business inquiries:  
+📩 
 
 
 
