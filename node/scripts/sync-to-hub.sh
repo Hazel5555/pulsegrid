@@ -1,5 +1,7 @@
 #!/bin/bash
-
+# © 2025 Henry Addo — All Rights Reserved
+# Viewing for recruitment and evaluation purposes is permitted.
+# Unauthorized copying or reuse of this software is strictly prohibited.
 #send node logs to pulsegrid Hub 
 HUB_IP="192.168.1.93"
 DEST="root@${HUB_IP}:/data/pulsegrid/nodes/$(hostname)"
