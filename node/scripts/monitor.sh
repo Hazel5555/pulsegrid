@@ -1,4 +1,7 @@
 #!/bin/bash
+# © 2025 Henry Addo — All Rights Reserved
+# Viewing for recruitment and evaluation purposes is permitted.
+# Unauthorized copying or reuse of this software is strictly prohibited.
 LOG="/opt/pulsegrid/log/readings.log"
 ALERTS="/opt/pulsegrid/log/alerts.log"
 
