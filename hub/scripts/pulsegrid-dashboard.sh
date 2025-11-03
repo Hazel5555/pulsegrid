@@ -1,5 +1,7 @@
 #!/bin/bash
-
+# © 2025 Henry Addo — All Rights Reserved
+# Viewing for recruitment and evaluation purposes is permitted.
+# Unauthorized copying or reuse of this software is strictly prohibited.
 HUB_NODE="/data/pulsegrid/nodes"
 FEED="/var/www/html/pulsegrid.html"
 
