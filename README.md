@@ -150,13 +150,13 @@ Dashboard file:
 | Authentication & Basic Access Control        | Future Version   |
 
 ### Skills Demonstrated
-•Bash scripting
-•Systemd automation
-•Rsync secure transfer
-•Apache static web hosting
-•SELinux context debugging
-•Production-style ops workflows
-•RHCSA-aligned engineering
+•  Bash scripting
+•  Systemd automation
+•  Rsync secure transfer
+•  Apache static web hosting
+•  SELinux context debugging
+•  Production-style ops workflows
+•  RHCSA-aligned engineering
 
 Built to prove real Linux automation capability
 
