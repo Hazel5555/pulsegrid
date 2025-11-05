@@ -1,88 +1,184 @@
-# PulseGrid  
+# PulseGrid™  
 **Distributed Offline Monitoring System – RHEL/Linux**  
 © 2025 Henry Addo — All Rights Reserved  
 
-PulseGrid is a lightweight distributed monitoring system for Linux nodes. It collects system health data locally, synchronizes logs to a Hub, and renders a secure offline dashboard for early warning and operational visibility — no cloud required.  
+PulseGrid is a lightweight and secure distributed monitoring system for Linux fleets.  
+It collects system health data locally, synchronizes logs to a Hub, and renders an offline dashboard for early warning — **no cloud dependency, no external attack surface**.
 
-All software design, scripting, architecture, automation, and deployment decisions were engineered by **Henry Addo** using core RHCSA-level administration skills.  
+Designed, engineered, and automated entirely by **Henry Addo** using RHCSA-grade Linux administration skills.
 
 ---
 
-## System Architecture (Node → Hub → Dashboard) 
+## 🚨 Why PulseGrid Exists (Mission-Driven)
 
-[Linux Nodes] → monitor.sh → Local logs
-│
-└→ sync-to-hub.sh → Hub
-│
-└→ pulsegrid-dashboard.sh → Web Dashboard (Apache) 
+Critical operations cannot rely on the cloud.
 
-PulseGrid = monitoring & reporting  
-### Repo Structure (Matches Deployment) 
+PulseGrid was built to function in:
+
+- Hospitals with isolated networks  
+- Secure industrial / government environments  
+- Emergency response operations  
+- Remote or offline locations  
+
+> *If the Internet dies, your monitoring must not.*  
+> PulseGrid keeps watching — even when cloud services fail.
+
+This is real infrastructure resilience.
+
+---
+
+## ✅ Key Features
+
+| Feature | Benefit |
+|--------|---------|
+| Local monitoring (CPU, future sensors) | Works in air-gapped environments |
+| Offline log synchronization | Secure LAN only — no data leaves the site |
+| Automated reporting & dashboard | Full visibility without manual checks |
+| Node → Hub distributed design | Multi-machine monitoring |
+| Apache static visualization | Lightweight and reliable |
+| SELinux-compliant | Secure by default |
+
+---
+
+## 🧩 System Architecture (Node → Hub → Dashboard)
++——————+             +———————+             +———————––+
+|  Linux Node(s)   | –rsync–>  |   PulseGrid Hub     | –serve–>  | Offline Web Dashboard   |
+| monitor.sh       |             | dashboard.sh        |             | (Apache)                |
++——————+             +———————+             +———————––+
+Logs local                   Latest logs cached                  /var/www/html/pulsegrid.html
+
+PulseGrid = **Monitoring + Sync + Reporting**
+
+---
+
+## 📂 Repository Structure
 pulsegrid/
 ├── hub/
-│    ├── scripts/
-│    │    └── pulsegrid-dashboard.sh
-│    └── systemd/
-│         ├── pulsegrid-dashboard.service
-│         └── pulsegrid-dashboard.timer
+│   ├── scripts/
+│   │   └── pulsegrid-dashboard.sh
+│   └── systemd/
+│       ├── pulsegrid-dashboard.service
+│       └── pulsegrid-dashboard.timer
 └── node/
 ├── scripts/
-│    ├── monitor.sh
-│    └── sync-to-hub.sh
+│   ├── monitor.sh
+│   └── sync-to-hub.sh
 └── systemd/
 ├── pulsegrid-monitor.service
 ├── pulsegrid-monitor.timer
 ├── pulsegrid-sync.service
-└── pulsegrid-sync.timer  
-## Node — Monitoring Automation
-Node collects CPU load + future sensor values using `node/scripts/monitor.sh`.  
-Automated every minute by `pulsegrid-monitor.service` and `pulsegrid-monitor.timer`.  
-Local logs: node/logs/readings.log
-            node/logs/alerts.log
-## Node → Hub Sync
-`node/scripts/sync-to-hub.sh` securely synchronizes logs to the Hub via `rsync`.  
-Automation: `pulsegrid-sync.service` and `pulsegrid-sync.timer`.  
-Works fully offline and preserves security boundaries.
+└── pulsegrid-sync.timer
 
-## Hub — Dashboard Generation
-Hub renders a simple dashboard from the latest logs.  
-Script: `hub/scripts/pulsegrid-dashboard.sh`  
-Output HTML:/var/www/html/pulsegrid.html
+---
 
-Automation: `pulsegrid-dashboard.service` and `pulsegrid-dashboard.timer`.
+## 🧠 Node Monitoring
 
-## Verify End-to-End
-Node:
+`node/scripts/monitor.sh` collects health data (CPU load + future metrics)
+
+Automation:
+- `pulsegrid-monitor.timer` → runs script every minute  
+- Logs saved locally:
+  - `node/logs/readings.log`
+  - `node/logs/alerts.log`
+
+---
+
+## 🔁 Node → Hub Secure Sync
+
+`node/scripts/sync-to-hub.sh` pushes logs to Hub over rsync
+
+Automation:
+- `pulsegrid-sync.timer` → every minute  
+- Fully offline and secure  
+
+---
+
+## 🖥 Hub Dashboard Generation
+
+`hub/scripts/pulsegrid-dashboard.sh` builds a static dashboard:
+/var/www/html/pulsegrid.html
+
+Automated via:
+- `pulsegrid-dashboard.timer`
+
+---
+
+## 🔥 Systemd Automation — Quick Setup
+
+### On Node
 ```bash
+sudo cp node/systemd/*.service /etc/systemd/system/
+sudo cp node/systemd/*.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now pulsegrid-monitor.timer pulsegrid-sync.timer
+
+On Hub:
+sudo cp hub/systemd/*.service /etc/systemd/system/
+sudo cp hub/systemd/*.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now pulsegrid-dashboard.timer
+
+
+### Health Verification
+On Node:
 tail -f node/logs/readings.log
-systemctl status pulsegrid-monitor.timer.
-Sync:systemctl status pulsegrid-sync.timer
-Dashboard (Hub)—http://<hub-ip>/pulsegrid.html
-If logs update every minute, then the pipeline is healthy.
+systemctl status pulsegrid-monitor.timer
+systemctl status pulsegrid-sync.timer
 
-Future Roadmap
-•	PulseGuard — automated self-healing engine
-•	Multi-node aggregation and alert parsing
-•	Hardware/environment sensors
-•	UI severity badges and auto-refresh
+On Hub:
+http://<hub-ip>/pulsegrid.html
 
-## Skills Demonstrated
-Bash scripting • systemd services & timers • rsync sync • Apache dashboard • secure offline architecture • RHCSA-grade Linux operations
+### Real Demonstration Outputs
+Node VM logs:
+2025-11-04 21:05:01 CPU: 09%
+2025-11-04 21:06:01 CPU: 11%
 
-> PulseGrid demonstrates practical, production-style Linux automation for secure environments.
+System status:
+Active: active (waiting)
 
-## License & Permissions
-## 🔒 Intellectual Property Notice
+Dashboard file:
+-rw-r--r-- 1 root root 1447 Nov  4 21:06 /var/www/html/pulsegrid.html
 
-© 2025 Henry Addo — All Rights Reserved  
-PulseGrid™ is proprietary and confidential software.  
+### Roadmap
 
-Viewing and access are permitted **only** for hiring or evaluation purposes.  
-Any copying, modification, distribution, or commercial use is strictly prohibited  
-without explicit written permission.
 
-For permissions or business inquiries:  
-📩 96642476+henryaddo@users.noreply.github.com
+### Skills Demonstrated
+✅ Bash scripting
+✅ Systemd automation
+✅ Rsync secure transfer
+✅ Apache static web hosting
+✅ SELinux context debugging
+✅ Production-style ops workflows
+✅ RHCSA-aligned engineering
+
+Built to prove real Linux automation capability
+
+✅ Bash scripting
+✅ Systemd automation
+✅ Rsync secure transfer
+✅ Apache static web hosting
+✅ SELinux context debugging
+✅ Production-style ops workflows
+✅ RHCSA-aligned engineering
+
+Built to prove real Linux automation capability
+
+🔒 Intellectual Property Notice
+
+© 2025 Henry Addo — All Rights Reserved
+PulseGrid™ is proprietary and confidential software.
+
+Viewing is permitted only for professional evaluation.
+
+Any copying, modification, or commercial use
+is strictly prohibited without written permission.
+
+📩 
+
+
+
+
+
 
 
 
