@@ -141,15 +141,22 @@ Dashboard file:
 
 ### Roadmap
 
+| Feature                                      | Status           |
+|----------------------------------------------|------------------|
+| Multi-node aggregation                       | Planned          |
+| Severity indicators on dashboard (badges)    | In Progress      |
+| Additional monitoring metrics (Memory, Disk) | Planned          |
+| Environmental / hardware sensors             | Research         |
+| Authentication & Basic Access Control        | Future Version   |
 
 ### Skills Demonstrated
-✅ Bash scripting
-✅ Systemd automation
-✅ Rsync secure transfer
-✅ Apache static web hosting
-✅ SELinux context debugging
-✅ Production-style ops workflows
-✅ RHCSA-aligned engineering
+•Bash scripting
+•Systemd automation
+•Rsync secure transfer
+•Apache static web hosting
+•SELinux context debugging
+•Production-style ops workflows
+•RHCSA-aligned engineering
 
 Built to prove real Linux automation capability
 
